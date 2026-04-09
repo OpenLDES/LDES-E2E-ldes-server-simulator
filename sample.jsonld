@@ -2,18 +2,18 @@
     "@context": [
         {
             "@context": {
-                "@base": "https://private-api.gipod.beta-vlaanderen.be/"
+                "@base": "https://gipod.api.vlaanderen.be/"
             }
         },
-        "https://private-api.gipod.beta-vlaanderen.be/api/v1/context/gipod.jsonld"
+        "https://gipod.api.vlaanderen.be/api/v1/context/gipod.jsonld"
     ],
-    "@id": "https://private-api.gipod.beta-vlaanderen.be/api/v1/ldes/mobility-hindrances/view",
+    "@id": "https://gipod.api.vlaanderen.be/api/v1/ldes/mobility-hindrances/view",
     "@type": "Node",
-    "viewOf": "https://private-api.gipod.beta-vlaanderen.be/api/v1/ldes/mobility-hindrances",
+    "viewOf": "https://gipod.api.vlaanderen.be/api/v1/ldes/mobility-hindrances",
     "collectionInfo": {
-        "@id": "https://private-api.gipod.beta-vlaanderen.be/api/v1/ldes/mobility-hindrances",
+        "@id": "https://gipod.api.vlaanderen.be/api/v1/ldes/mobility-hindrances",
         "@type": "EventStream",
-        "shape": "https://private-api.gipod.beta-vlaanderen.be/api/v1/ldes/mobility-hindrances/shape",
+        "shape": "https://gipod.api.vlaanderen.be/api/v1/ldes/mobility-hindrances/shape",
         "timestampPath": "prov:generatedAtTime",
         "versionOfPath": "dct:isVersionOf"
     },
@@ -21,7 +21,7 @@
     ],
     "items": [
         {
-            "@id": "https://private-api.gipod.beta-vlaanderen.be/api/v1/mobility-hindrances/10792930/1846647",
+            "@id": "https://gipod.api.vlaanderen.be/api/v1/mobility-hindrances/10792930/1846647",
             "@type": "MobilityHindrance",
             "gipodId": 10792930,
             "identifier": [
@@ -84,7 +84,7 @@
             "generatedAtTime": "2022-05-13T11:36:49.04Z",
             "eventName": "MobilityHindranceZoneWasAdded",
             "isVersionOf": "/api/v1/mobility-hindrances/10792930",
-            "memberOf": "https://private-api.gipod.beta-vlaanderen.be/api/v1/ldes/mobility-hindrances",
+            "memberOf": "https://gipod.api.vlaanderen.be/api/v1/ldes/mobility-hindrances",
             "lastModifiedOn": "2022-05-13T11:36:49.0445161Z",
             "lastModifiedBy": {
                 "@id": "/api/v1/organisations/fedab33f-792a-029c-9b34-9d9cfe7d6245",
