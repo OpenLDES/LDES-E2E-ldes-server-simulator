@@ -1,4 +1,4 @@
-import { IHeaders } from "http-interfaces";
+import { IHeaders } from "./http-interfaces";
 
 export interface IAlias {
     original: string;

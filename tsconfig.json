@@ -10,8 +10,9 @@
     "esModuleInterop": true,
     "skipLibCheck": true,
     "forceConsistentCasingInFileNames": true,
-    "baseUrl": "./src",
+    "rootDir": "./src",
     "outDir": "./dist",
+    "types": ["node", "jest"],
     /* Visit https://aka.ms/tsconfig.json to read more about this file */
     /* type checking */
     "allowUnreachableCode": false,

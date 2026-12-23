@@ -1,6 +1,6 @@
 import { LdesFragmentController, LdesFragmentRepository, LdesFragmentService, IAlias, IHeaders } from '../src'
 import * as RDF from "@rdfjs/types";
-import { Store, DataFactory } from "n3";
+import { Store, DataFactory, Parser } from "n3";
 const { namedNode, blankNode, quad } = DataFactory;
 
 describe('controller tests', () => {
@@ -224,6 +224,26 @@ describe('controller tests', () => {
             expect(statistics.body).not.toBe(undefined);
             expect(statistics.body.aliases).toHaveLength(0);
             expect(statistics.body.fragments).toHaveLength(0);
+        });
+    });
+
+    describe('serialization tests', () => {
+        const roundTrip = (content: string, format: string) =>
+            new Store(new Parser({ format: format }).parse(content));
+
+        ['text/turtle', 'application/n-triples', 'application/n-quads'].forEach(format => {
+            it(`should serialize quads as ${format}`, async () => {
+                const content = await sut.writeN3(quads, format);
+                expect(content).not.toBe('');
+                expect(roundTrip(content, format).size).toBe(quads.length);
+            });
+        });
+
+        it('should serialize quads as JSON-LD', async () => {
+            const content = await sut.writeJsonLd(quads);
+            expect(content).not.toBe('');
+            const parsed = await sut.parseJsonLd(content);
+            expect(parsed).toHaveLength(quads.length);
         });
     });
 

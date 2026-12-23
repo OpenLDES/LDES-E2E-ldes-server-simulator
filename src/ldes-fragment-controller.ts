@@ -32,7 +32,7 @@ export class LdesFragmentController {
         const store = new Store();
         const parser = new JsonLdParser();
         parser.end(content);
-        await promisifyEventEmitter(store.import(parser));
+        await promisifyEventEmitter(store.import(parser as unknown as RDF.Stream));
         const quads = store.getQuads(null, null, null, null);
         return quads;
     }
@@ -56,7 +56,7 @@ export class LdesFragmentController {
   
     public async writeN3(quads: RDF.Quad[], contentType: string): Promise<string> {
         const quadStream = Stream.Readable.from(quads);
-        const writer = new StreamWriter({ format: contentType, prefixes: this.defaultPrefixes, end: false } as WriterOptions);
+        const writer = new StreamWriter({ format: contentType, prefixes: this.defaultPrefixes } as WriterOptions);
         const chunks: string[] = [];
         await promisifyEventEmitter(writer.import(quadStream).on('data', (chunk: string) => chunks.push(chunk)));
         return chunks.join('');

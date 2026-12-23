@@ -1,9 +1,7 @@
 {
     "@context": [
         {
-            "@context": {
-                "@base": "https://gipod.api.vlaanderen.be/"
-            }
+            "@base": "https://gipod.api.vlaanderen.be/"
         },
         "https://gipod.api.vlaanderen.be/api/v1/context/gipod.jsonld"
     ],
