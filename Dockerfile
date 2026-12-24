@@ -1,7 +1,9 @@
+ARG NPM_TAG=12.2.3
+
 # build environment
-FROM node:25-bullseye-slim AS builder
+FROM node:26-trixie-slim AS builder
 # fix vulnerabilities
-ARG NPM_TAG=11.12.1
+ARG NPM_TAG
 RUN npm install -g npm@${NPM_TAG}
 # build it
 WORKDIR /build
@@ -10,19 +12,19 @@ RUN npm ci
 RUN npm run build
 
 # run environment
-FROM node:25-bullseye-slim
+FROM node:26-trixie-slim
 # fix vulnerabilities
 # note: trivy insists this to be on the same RUN line
 RUN apt-get -y update && apt-get -y upgrade
 RUN apt-get -y install apt-utils
 WORKDIR /usr/openldes/simulator
-# fix vulnerabilities
-RUN npm install -g npm@${NPM_TAG}
 ## setup to run as less-privileged user
 COPY --chown=node:node --from=builder /build/package*.json ./
 COPY --chown=node:node --from=builder /build/dist ./
 ENV NODE_ENV=production
 RUN npm ci --omit=dev
+## remove npm (not needed at runtime; its bundled dependencies trigger vulnerability findings)
+RUN rm -rf /usr/local/lib/node_modules/npm /usr/local/bin/npm /usr/local/bin/npx
 ## install signal-handler wrapper
 RUN apt-get -y install dumb-init
 ## install curl (for checking health)

@@ -21,20 +21,20 @@ jobs:
 
     strategy:
       matrix:
-        node-version: [22.x, 24.x]
+        node-version: [22.x, 24.x, 26.x]
         # See supported Node.js release schedule at https://nodejs.org/en/about/releases/
 
     steps:
     - uses: actions/checkout@v6
-   
+
     - name: Use Node.js ${{ matrix.node-version }}
       uses: actions/setup-node@v6
       with:
         node-version: ${{ matrix.node-version }}
-    
+
     - name: Install dependencies
       run: npm ci
-   
+
     - name: Dependency Check
       uses: dependency-check/Dependency-Check_Action@1.1.0
       with:
@@ -47,9 +47,40 @@ jobs:
       with:
         name: Depcheck report ldes-server-simulator-${{ matrix.node-version }}
         path: ${{ github.workspace }}/reports/
-          
+
     - name: Build
       run: npm run build
-   
+
     - name: Test
       run: npm test
+
+  trivy-scan:
+
+    runs-on: ubuntu-latest
+    permissions:
+      contents: read
+
+    steps:
+    - uses: actions/checkout@v6
+
+    - name: Set up Docker Buildx
+      uses: docker/setup-buildx-action@v4
+
+    - name: Build Docker image
+      uses: docker/build-push-action@v7
+      with:
+        context: .
+        push: false
+        load: true
+        tags: ldes-server-simulator:${{ github.sha }}
+
+    - name: Scan Docker image for vulnerabilities
+      # pinned to the commit of v0.36.0 to protect against tag hijacking
+      uses: aquasecurity/trivy-action@ed142fd0673e97e23eac54620cfb913e5ce36c25
+      with:
+        scan-type: image
+        image-ref: ldes-server-simulator:${{ github.sha }}
+        format: table
+        severity: CRITICAL,HIGH
+        ignore-unfixed: true
+        exit-code: '1'
